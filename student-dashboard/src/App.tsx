@@ -1,43 +1,42 @@
 import React from 'react'
 import type { Student } from './types/Student';
+import StudentCard from './components/StudentCard';
+import {useState} from 'react';
+import StudentForm from './components/StudentForm';
 
 const App = () => {
 
-  const students: Student[] =[
+  const [students, setStudents] = useState<Student[]>([]);
 
-    {
-      id: 1,
-      name: "John Doe",
-      age: 27,
-      email: "john.doe@gmail.com"
-    },
-    {
-      id: 2,
-      name: "Jane Doe",
-      age: 29,
-      email: "janedoe@gmail.com"
-    },
-    {
-      id: 3,
-      name: "Peter Parker",
-      age: 32,
-      email: "pparker@webster.com"
-    }
-  ];
+const addStudent = (student: Student) => {
+  setStudents([...students, student]);
+}
 
   console.log(students)
   return (
     <div>
       <h1>Student Dashboard</h1>
+
+      <button onClick={() => setStudents([...students, 
+        {
+          id: 4,
+          name: "New student",
+          age: 20,
+          email: "new@gmail.com",
+        },
+      ])}>
+        Add Student
+      </button>
+
       {students.map((student) => (
-        <div key={student.id}>
-          <h3>{student.name}</h3>
-          <p>{student.age}</p>
-          <p>{student.email}</p>
-        </div>
+        <StudentCard
+          key={student.id}
+          student={student}
+          />
       ))
 
       }
+      <StudentForm onAddStudent={addStudent}/>
     </div>
   )
 }
