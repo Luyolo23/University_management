@@ -17,28 +17,15 @@ const addStudent = (student: Student) => {
     <div>
       <h1>Student Dashboard</h1>
 
-      <button onClick={() => setStudents([...students, 
-        {
-          id: 4,
-          name: "New student",
-          age: 20,
-          email: "new@gmail.com",
-        },
-      ])}>
-        Add Student
-      </button>
+      <StudentForm onAddStudent={addStudent}/>
 
       {students.map((student) => (
         <StudentCard
           key={student.id}
-          student={student}
-          />
-      ))
-
-      }
-      <StudentForm onAddStudent={addStudent}/>
+          student={student}/>
+      ))}
     </div>
   )
 }
 
-export default App
+export default App;
