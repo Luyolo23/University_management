@@ -1,6 +1,7 @@
 import React from 'react'
 import { useState } from 'react';
 import type{Student} from '../types/Student'
+import { Button, TextField, Stack } from '@mui/material';
 
 interface StudentFormProps {
   onAddStudent: (student : Student) => void;
@@ -66,7 +67,7 @@ const StudentForm = ({onAddStudent}: StudentFormProps) => {
         (error) => error === "");
     }
 
-    function handleSubmit(event: React.FormEvent<HTMLFormElement>){
+    function handleSubmit(event: React.SubmitEvent<HTMLFormElement>){
       event.preventDefault();
 
       if (!validate()) return;
@@ -97,41 +98,42 @@ const StudentForm = ({onAddStudent}: StudentFormProps) => {
 
   return (
     <form onSubmit={handleSubmit}>
-      <div>
-        <input
+      <Stack spacing={2}>
+        <TextField
+        label="Name"
         name='name'
-        type="text"
-        placeholder='Name'
         value={formData.name}
         onChange={handleChange}
+        error={!!errors.name}
+        helperText={errors.name}
+        fullWidth
         />
-        {errors.name && <p>{errors.name}</p>}
-      </div>
 
-      <div>
-        <input 
+      <TextField
+        label="Age"
         name='age'
         type="number"
-        placeholder='Age'
         value={formData.age}
         onChange={handleChange}
+        error={!!errors.age}
+        helperText={errors.age}
+        fullWidth
         />
-        {errors.age && <p>{errors.age}</p>}
-      </div>
-      <div>
-        <input
+      <TextField
+        label="Email"
         name='email'
         type="text"
-        placeholder='Email'
+        error={!!errors.email}
         value={formData.email}
         onChange={handleChange}
+        helperText={errors.email}
+        fullWidth
         />
-        {errors.email && <p>{errors.email}</p>}
-      </div>
         {/* <pre>
         {JSON.stringify(formData, null, 2)}
       </pre> */}
-      <button type="submit">Add Student</button>
+      <Button variant='contained' type="submit">Add Student</Button>
+      </Stack>
   </form>
   );
 }
