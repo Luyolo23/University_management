@@ -1,4 +1,5 @@
 import type {Student} from '../types/Student';
+import {Card, CardContent, Typography} from "@mui/material";
 
 interface StudentCardProps {
     student: Student;
@@ -6,11 +7,19 @@ interface StudentCardProps {
 
 function StudentCard({student}: StudentCardProps) {
     return(
-        <div>
-            <h3>{student.name}</h3>
-            <p>Age: {student.age}</p>
-            <p>{student.email}</p>
-        </div>
+        <Card>
+            <CardContent>
+                <Typography variant='h6'>
+                {student.name}
+                </Typography>
+                <Typography variant='body1'>
+                Age: {student.age}
+                </Typography>
+                <Typography variant='body2'>
+                {student.email}
+                </Typography>
+            </CardContent>
+        </Card>
     );
 }
 

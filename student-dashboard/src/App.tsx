@@ -3,6 +3,7 @@ import type { Student } from './types/Student';
 import StudentCard from './components/StudentCard';
 import {useState} from 'react';
 import StudentForm from './components/StudentForm';
+import {Container, Grid, Paper, Typography} from '@mui/material';
 
 const App = () => {
 
@@ -14,17 +15,29 @@ const addStudent = (student: Student) => {
 
   console.log(students)
   return (
-    <div>
-      <h1>Student Dashboard</h1>
+    <Container maxWidth="lg">
+      <Typography variant='h3' component="h1" gutterBottom>
+        Student Dashboard</Typography>
 
-      <StudentForm onAddStudent={addStudent}/>
-
+      <Grid container spacing={3}>
+      <Grid size={{xs: 12, md: 4}}>
+        <Paper sx={{p: 2}}>
+          <StudentForm onAddStudent={addStudent}/>
+        </Paper>
+      </Grid>
+      
+      <Grid size={{xs: 12, md: 8}}>
+        <Grid container spacing={2}>
       {students.map((student) => (
+        <Grid key={student.id} size={{xs: 12}}>
         <StudentCard
-          key={student.id}
           student={student}/>
+          </Grid>
       ))}
-    </div>
+      </Grid>
+      </Grid>
+      </Grid>
+    </Container>
   )
 }
 
