@@ -3,8 +3,11 @@ import { useState } from 'react';
 import type{Student} from '../types/Student'
 import { Button, TextField, Stack } from '@mui/material';
 
+
+
 interface StudentFormProps {
   onAddStudent: (student : Student) => void;
+  
 }
 
 interface StudentFormData{

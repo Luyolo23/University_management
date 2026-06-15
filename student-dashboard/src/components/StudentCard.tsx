@@ -1,11 +1,13 @@
 import type {Student} from '../types/Student';
-import {Card, CardContent, Typography} from "@mui/material";
+import {Card, Button, CardContent, Typography} from "@mui/material";
+import DeleteIcon from '@mui/icons-material/Delete';
 
 interface StudentCardProps {
     student: Student;
+    onDelete: (id: number) => void;
 }
 
-function StudentCard({student}: StudentCardProps) {
+function StudentCard({student, onDelete}: StudentCardProps) {
     return(
         <Card>
             <CardContent>
@@ -19,6 +21,8 @@ function StudentCard({student}: StudentCardProps) {
                 {student.email}
                 </Typography>
             </CardContent>
+            <Button variant='outlined' color='error' startIcon={<DeleteIcon/>} onClick={()=> onDelete(student.id)}>Delete</Button>
+
         </Card>
     );
 }
