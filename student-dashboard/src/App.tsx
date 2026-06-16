@@ -14,6 +14,18 @@ const addStudent = (student: Student) => {
   setStudents([...students, student]);
 }
 
+useEffect(() => {
+  const storedStudents = localStorage.getItem("students");
+
+  if (storedStudents){
+    setStudents(JSON.parse(storedStudents));
+  }
+}, []);
+
+useEffect(() => {
+  localStorage.setItem("students", JSON.stringify(students));
+}, [students]);
+
 function deleteStudent(id: number){
   setStudents(
     students.filter(student => student.id !== id)
