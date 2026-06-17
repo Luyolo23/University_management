@@ -3,16 +3,21 @@ import type { Student } from './types/Student';
 import StudentCard from './components/StudentCard';
 import {useState, useEffect} from 'react';
 import StudentForm from './components/StudentForm';
-import {Container, Grid, Paper, Typography} from '@mui/material';
+import {Container, Grid, Paper, Typography, TextField} from '@mui/material';
 
 const App = () => {
 
   const [students, setStudents] = useState<Student[]>([]);
   const [loading, setLoading] = useState(true);
+  const [searchTerm, setSearchTerm] = useState("");
 
 const addStudent = (student: Student) => {
   setStudents([...students, student]);
 }
+
+const filteredStudents = students.filter((student) => student.name
+  .toLowerCase()
+  .includes(searchTerm.toLowerCase()));
 
 useEffect(() => {
   const storedStudents = localStorage.getItem("students");
@@ -66,8 +71,15 @@ function deleteStudent(id: number){
       </Grid>
       
       <Grid size={{xs: 12, md: 8}}>
+        <TextField
+          label="Search Students"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          fullWidth
+        />
+
         <Grid container spacing={2}>
-      {students.map((student) => (
+      {filteredStudents.map((student) => (
         <Grid key={student.id} size={{xs: 12}}>
         <StudentCard 
         onDelete={deleteStudent}
