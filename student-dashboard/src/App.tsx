@@ -37,26 +37,7 @@ function deleteStudent(id: number){
   );
 }
 
-  useEffect(() => {
-  setTimeout(() => {
-    setStudents([
-      {
-        id: 1,
-        name: "John Doe",
-        email: "john@gmail.com",
-        age: 22,
-      },
-      {
-        id: 2,
-        name: "Sarah Smith",
-        email: "sarah@gmail.com",
-        age: 24,
-      },
-    ]);
-
-    setLoading(false);
-  }, 2000);
-}, []);
+  
 
   console.log(students)
   return (
