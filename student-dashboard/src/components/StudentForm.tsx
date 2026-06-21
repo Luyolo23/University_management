@@ -57,7 +57,7 @@ const StudentForm = ({onAddStudent}: StudentFormProps) => {
       }
 
       if(!formData.email.includes('@')){
-        newErrors.email = 'Invalid email address';
+        newErrors.email = 'Invalid email address!';
       }
 
       if (!formData.age || Number(formData.age) <= 0){
